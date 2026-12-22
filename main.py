@@ -151,7 +151,7 @@ def main():
         # Add new adaptive gamma arguments
         full_parser.add_argument('--adaptive_gamma', action='store_true', help='Use adaptive gamma scheduling for FedBalance')
         full_parser.add_argument('--initial_gamma', type=float, default=None, help='Initial gamma value for adaptive gamma (default: uses gamma value)')
-        full_parser.add_argument('--final_gamma', type=float, default=None, help='Final gamma value for adaptive gamma (default: 30% of gamma)')
+        full_parser.add_argument('--final_gamma', type=float, default=None, help='Final gamma value for adaptive gamma (default: 30%% of gamma)')
         full_parser.add_argument('--gamma_decay_rounds', type=int, default=300, help='Number of rounds over which to decay gamma')
         full_parser.add_argument('--decay_type', type=str, default='cosine', choices=['linear', 'exponential', 'cosine'], help='Type of gamma decay schedule')
         full_parser.add_argument('--auto_adjust_gamma', action='store_true', help='Automatically adjust gamma based on improvement')

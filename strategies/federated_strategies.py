@@ -8,12 +8,8 @@ from collections import defaultdict # Added for stratified sampling
 import torch.optim as optim
 from torch.optim.lr_scheduler import CosineAnnealingLR # Add scheduler import
 
-# --- Add imports --- 
-import torchtext
-import torchtext.datasets
 from torch.utils.data import Subset
-from collections import Counter
-# --- End Add imports --- 
+from collections import Counter 
 
 class FedAvgStrategy:
     def __init__(self, model, clients, device):

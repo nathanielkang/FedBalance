@@ -71,7 +71,7 @@ def evaluate_loss(model, dataloader, device):
                 
                 # Move to device
                 print(f"  Eval_loss batch {batch_idx}: Moving data and target to device: {device}")
-            data, target = data.to(device), target.to(device)
+                data, target = data.to(device), target.to(device)
                 if is_text_batch:
                     offsets = offsets.to(device)
                 # --- END SIMPLIFIED Data Handling --- 
@@ -81,7 +81,7 @@ def evaluate_loss(model, dataloader, device):
                 if is_text_batch:
                     output = model(data, offsets)
                 else:
-                output = model(data)
+                    output = model(data)
                 output_flat = output
                 target_flat = target
                 print(f"  Eval_loss batch {batch_idx}: Output shape before flatten: {output.shape}")
@@ -189,7 +189,7 @@ def evaluate_accuracy(model, dataloader, device):
                 
                 # Move to device
                 print(f"  Eval_acc batch {batch_idx}: Moving data and target to device: {device}")
-            data, target = data.to(device), target.to(device)
+                data, target = data.to(device), target.to(device)
                 if is_text_batch:
                     offsets = offsets.to(device)
                 # --- END SIMPLIFIED Data Handling --- 
@@ -199,7 +199,7 @@ def evaluate_accuracy(model, dataloader, device):
                 if is_text_batch:
                     output = model(data, offsets)
                 else:
-                output = model(data)
+                    output = model(data)
                 output_flat = output
                 target_flat = target
                 print(f"  Eval_acc batch {batch_idx}: Output shape before flatten: {output.shape}")
@@ -223,10 +223,10 @@ def evaluate_accuracy(model, dataloader, device):
                 # --- End added prints --- 
                 
                 # Update totals
-                    correct += batch_correct
+                correct += batch_correct
                 total += batch_total
-                    
-                    if batch_idx == 0:
+
+                if batch_idx == 0:
                     print(f"Acc eval diag: First batch correct {batch_correct}/{batch_total}")
                     
             except Exception as e:
